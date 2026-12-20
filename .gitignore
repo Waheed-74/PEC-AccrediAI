@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# API credentials and secrets
+.streamlit/secrets.toml
+.env
+.env.*
+secrets.toml
+
+# Uploaded institutional documents
+uploads/
+temp/
+*.pdf
+*.docx
+
+# Python cache
+__pycache__/
+*.pyc
