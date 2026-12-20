@@ -31,68 +31,84 @@ REQUEST_DELAY = 5
 
 # ==========================================
 # PEC ACCREDITATION CRITERIA
+# Manual of Accreditation, Third Edition 2019
+# Chapters 3 and 4
 # ==========================================
 
 PEC_CRITERIA = {
 
     "Criterion 1": {
-        "name": "Program Educational Objectives",
+        "name": "Program Educational Objectives (PEOs)",
         "query": (
-            "Program Educational Objectives PEO vision "
-            "mission stakeholder consultation formulation "
-            "publication assessment attainment review "
-            "alumni employer feedback"
+            "program educational objectives PEOs vision "
+            "mission stakeholder involvement formulation "
+            "approval publication assessment attainment "
+            "alumni employer feedback periodic review "
+            "program improvement"
         )
     },
 
     "Criterion 2": {
-        "name": "Program Learning Outcomes",
+        "name": "Program Learning Outcomes (PLOs)",
         "query": (
-            "Program Learning Outcomes PLO graduate "
-            "attributes CLO mapping assessment rubrics "
-            "attainment outcome based education "
-            "performance indicators taxonomy"
+            "program learning outcomes PLOs graduate "
+            "attributes CLO PLO mapping PEO PLO mapping "
+            "outcome based assessment attainment KPIs "
+            "rubrics direct indirect assessment "
+            "knowledge skills attitude taxonomy "
+            "student performance improvement"
         )
     },
 
     "Criterion 3": {
         "name": "Curriculum and Learning Process",
         "query": (
-            "Curriculum learning process credit hours "
-            "course contents engineering knowledge "
-            "complex engineering problems design "
-            "laboratory work final year project "
-            "teaching assessment curriculum mapping"
+            "curriculum credit hours engineering "
+            "non-engineering courses knowledge areas "
+            "breadth depth course contents learning "
+            "domains taxonomy complex engineering "
+            "problems CEP complex engineering activities "
+            "CEA problem based learning PBL open ended "
+            "labs internship design projects final year "
+            "design project FYDP assessment methods"
         )
     },
 
     "Criterion 4": {
         "name": "Students",
         "query": (
-            "Students admission eligibility intake "
-            "academic advising counselling progression "
-            "retention graduation student feedback "
-            "transfer policy student performance"
+            "student admission criteria annual intake "
+            "admission response transfer credit exemption "
+            "academic counseling career counseling "
+            "student wellness class size theory practical "
+            "semester workload course completion student "
+            "feedback competitions performance KPIs "
+            "discipline harassment plagiarism"
         )
     },
 
     "Criterion 5": {
         "name": "Faculty and Support Staff",
         "query": (
-            "Faculty support staff qualifications "
-            "student teacher ratio workload experience "
-            "professional development research "
-            "faculty training technical staff"
+            "faculty strength qualifications full time "
+            "dedicated faculty FTDF minimum faculty "
+            "strength MFS shared visiting faculty "
+            "student teacher ratio faculty training "
+            "mentoring development retention academic "
+            "structure workload research publications "
+            "technical administrative support staff"
         )
     },
 
     "Criterion 6": {
         "name": "Facilities and Infrastructure",
         "query": (
-            "Facilities infrastructure laboratories "
-            "equipment laboratory manuals experiments "
-            "safety maintenance calibration library "
-            "computing classrooms workshop resources"
+            "classrooms laboratories workshops equipment "
+            "workstations experiments library computing "
+            "hardware software information technology "
+            "health safety environment learning support "
+            "hostels sports recreation transport "
+            "maintenance facilities improvement"
         )
     },
 
@@ -101,44 +117,59 @@ PEC_CRITERIA = {
             "Institutional Support and Financial Resources"
         ),
         "query": (
-            "Institutional support financial resources "
-            "budget expenditure funding management "
-            "administrative support procurement "
-            "resource allocation sustainability"
+            "institutional support financial resources "
+            "budget allocation expenditure financial "
+            "commitment sustainability faculty development "
+            "laboratory funding research funding "
+            "infrastructure maintenance program quality "
+            "financial planning Annex L"
         )
     },
 
     "Criterion 8": {
-        "name": "Continuous Quality Improvement",
+        "name": "Continuous Quality Improvement (CQI)",
         "query": (
-            "Continuous Quality Improvement CQI "
-            "assessment evaluation corrective actions "
-            "closing the loop attainment KPI "
-            "feedback improvement implementation "
-            "monitoring review evidence"
+            "continuous quality improvement CQI QEC "
+            "quality enhancement cell DLQEC stakeholder "
+            "feedback surveys corrective action reports "
+            "CLO PLO PEO attainment review rubrics "
+            "closing the loop previous accreditation "
+            "observations implementation plan remedial "
+            "actions faculty facilities improvement "
+            "documented evidence institutionalization"
         )
     },
 
     "Criterion 9": {
-        "name": "Industrial Linkages",
+        "name": "Industrial and International Linkages",
         "query": (
-            "Industrial linkages industry advisory board "
-            "IAB internships industrial visits "
-            "industry collaboration employer feedback "
-            "industrial projects industry participation"
+            "industrial international linkages industrial "
+            "advisory board IAB industry participation "
+            "employer feedback curriculum review PEO "
+            "revision internships industry sponsored "
+            "design projects professional engineers "
+            "faculty mobility industrial exposure "
+            "international collaboration student faculty "
+            "exchange joint research R&D consultancy "
+            "training funded projects incentives policies"
         )
     },
 
     "SAR Checklist": {
-        "name": "SAR Completeness and Documentation",
+        "name": "SAR Completeness and Eligibility Checklist",
         "query": (
-            "Self Assessment Report SAR front page "
-            "checklist required documents annexures "
-            "program information submission "
-            "supporting evidence completeness"
+            "SAR self assessment report prescribed format "
+            "eligibility qualifying requirements section "
+            "1.8 Annex M legal status charter credit hours "
+            "final year design project dedicated faculty "
+            "student teacher ratio previous PEC compliance "
+            "report OBA gap analysis signed SAR annexures "
+            "supporting documents accreditation history "
+            "table of contents front page checklist"
         )
     }
 }
+
 
 
 # ==========================================
