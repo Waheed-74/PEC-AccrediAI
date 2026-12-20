@@ -232,14 +232,16 @@ with st.sidebar:
 
             st.error("Gemini API key is missing.")
 
-    model = st.text_input(
+        model = st.text_input(
         "Gemini model",
         value=DEFAULT_MODEL,
+        key="gemini_model_v2",
         help=(
             "Change this if the default model "
             "is unavailable under your API project."
         )
     ).strip()
+
 
     if api_key:
 
