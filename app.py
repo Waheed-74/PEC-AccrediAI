@@ -813,30 +813,105 @@ with tab_dashboard:
 
         st.divider()
 
+                # ==========================================
+        # DOCUMENTARY READINESS AND COVERAGE
+        # ==========================================
+
         score = statistics[
             "Documentary Readiness Score"
         ]
 
-        if score is not None:
+        total_findings = statistics["Total Findings"]
+        unable_to_assess = statistics["Unable to Assess"]
+
+        assessable_findings = (
+            total_findings - unable_to_assess
+        )
+
+        assessment_coverage = (
+            assessable_findings / total_findings * 100
+            if total_findings > 0 else 0
+        )
+
+        unassessed_percentage = (
+            unable_to_assess / total_findings * 100
+            if total_findings > 0 else 0
+        )
+
+        st.subheader(
+            "Documentary Readiness and Assessment Coverage"
+        )
+
+        readiness_col, coverage_col = st.columns(2)
+
+        with readiness_col:
+
+            if score is not None:
+
+                st.metric(
+                    "Readiness of Assessable Findings",
+                    f"{score:.1f}%"
+                )
+
+                st.progress(
+                    min(max(float(score) / 100, 0.0), 1.0)
+                )
+
+            else:
+
+                st.metric(
+                    "Readiness of Assessable Findings",
+                    "N/A"
+                )
+
+            st.caption(
+                "Weighted readiness score based only "
+                "on assessable findings."
+            )
+
+        with coverage_col:
 
             st.metric(
-                "Indicative Documentary Readiness",
-                f"{score:.1f}%"
+                "Assessment Coverage",
+                f"{assessment_coverage:.1f}%"
             )
 
             st.progress(
-                min(max(score / 100, 0), 1)
+                assessment_coverage / 100
             )
 
             st.caption(
-                "Prototype metric based only on "
-                "generated, assessable findings. "
-                "Compliant = 1; Partial = 0.5; "
-                "Evidence Not Found = 0. "
-                "Unable to Assess is excluded. "
-                "This is not a PEC-approved score "
-                "or a measure of complete SAR compliance."
+                f"{assessable_findings} out of "
+                f"{total_findings} generated findings assessed."
             )
+
+        if unable_to_assess > 0:
+
+            st.warning(
+                f"{unable_to_assess} finding(s), representing "
+                f"{unassessed_percentage:.1f}% of generated "
+                "findings, could not be assessed and require "
+                "further investigation or human verification."
+            )
+
+        st.caption(
+            "Readiness calculation: Compliant = 1; "
+            "Partially Compliant = 0.5; "
+            "Evidence Not Found = 0. "
+            "Unable to Assess is excluded from readiness "
+            "but included in the coverage calculation."
+        )
+
+        st.info(
+            "These indicators are preliminary AI-generated "
+            "documentary assessment metrics. They do not "
+            "represent official PEC accreditation scores, "
+            "complete SAR compliance or coverage of all "
+            "PEC accreditation requirements."
+        )
+
+        st.divider()
+
 
         if findings:
 
