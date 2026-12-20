@@ -194,6 +194,7 @@ with st.sidebar:
     st.info("PEC Level-II Accreditation")
 
     st.markdown("### AI Model")
+
     if st.button("Check Available Gemini Models"):
 
         if api_key:
@@ -232,16 +233,15 @@ with st.sidebar:
 
             st.error("Gemini API key is missing.")
 
-        model = st.text_input(
+    model = st.text_input(
         "Gemini model",
         value=DEFAULT_MODEL,
-        key="gemini_model_v2",
+        key="gemini_model_v3",
         help=(
             "Change this if the default model "
             "is unavailable under your API project."
         )
     ).strip()
-
 
     if api_key:
 
@@ -294,7 +294,7 @@ with st.sidebar:
 
         **Team Lead:**
 
-        Brig (R) Dr. Syed Waheed Ul Haq Aljilani
+        Syed Waheed Ul Haq Aljilani
         """
     )
 
