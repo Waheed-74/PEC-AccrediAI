@@ -20,7 +20,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 # CONFIGURATION
 # ==========================================
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 PEC_TOP_K = 10
 SAR_TOP_K = 15
