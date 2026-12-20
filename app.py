@@ -125,6 +125,29 @@ def get_api_key():
 
 
 api_key = get_api_key()
+# ==========================================
+# GEMINI MODEL DISCOVERY
+# ==========================================
+
+def discover_gemini_models(api_key):
+
+    from google import genai
+
+    client = genai.Client(api_key=api_key)
+
+    available_models = []
+
+    for item in client.models.list():
+
+        actions = item.supported_actions or []
+
+        if "generateContent" in actions:
+
+            available_models.append(
+                item.name.replace("models/", "")
+            )
+
+    return sorted(available_models)
 
 
 # ==========================================
@@ -171,6 +194,43 @@ with st.sidebar:
     st.info("PEC Level-II Accreditation")
 
     st.markdown("### AI Model")
+    if st.button("Check Available Gemini Models"):
+
+        if api_key:
+
+            try:
+
+                available_models = (
+                    discover_gemini_models(api_key)
+                )
+
+                if available_models:
+
+                    st.success(
+                        f"{len(available_models)} models found"
+                    )
+
+                    for available_model in available_models:
+
+                        st.code(available_model)
+
+                else:
+
+                    st.warning(
+                        "No supported generation models found."
+                    )
+
+            except Exception as error:
+
+                safe_error = str(error).replace(
+                    api_key, "[REDACTED]"
+                )
+
+                st.error(safe_error)
+
+        else:
+
+            st.error("Gemini API key is missing.")
 
     model = st.text_input(
         "Gemini model",
